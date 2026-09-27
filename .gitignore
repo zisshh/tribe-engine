@@ -1,0 +1,25 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Reels, scan outputs and tool state (private, large)
+reels/
+raw/
+outputs/
+.playwright-mcp/
+.omc/
+.coverage
+
+# Plumbing test run (synthetic reels)
+test-run/
+
+# OS and tool caches
+.DS_Store
+.pytest_cache/

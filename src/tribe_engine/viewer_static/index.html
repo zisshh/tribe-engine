@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brain Viewer</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/viewer.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <strong>Brain viewer</strong>
+      <span class="muted">TRIBE v2 · predicted response of an average viewer</span>
+    </div>
+    <div class="controls">
+      <label>Reel <select id="reel-a"></select></label>
+      <label>Compare with <select id="reel-b"><option value="">None</option></select></label>
+      <label class="check"><input type="checkbox" id="sync" disabled> Sync playback</label>
+      <label>Show activity above
+        <input type="range" id="threshold" min="0" max="90" step="5" value="35">
+        <output id="threshold-out">35%</output>
+      </label>
+    </div>
+  </header>
+
+  <main id="panels" aria-live="polite"></main>
+  <p id="status" class="status muted">Loading…</p>
+
+  <template id="panel-template">
+    <section class="panel">
+      <div class="media">
+        <h2 class="reel-title"></h2>
+        <div class="video-wrap">
+          <video playsinline preload="auto"></video>
+          <p class="no-video muted" hidden>No video found for this reel. Start the viewer with <code>--videos &lt;folder&gt;</code>.</p>
+        </div>
+        <p class="caption" aria-live="off"></p>
+        <div class="tiles">
+          <div class="tile"><span class="tile-value" data-stat="timesteps"></span><span class="tile-label">Seconds predicted</span></div>
+          <div class="tile"><span class="tile-value" data-stat="mean"></span><span class="tile-label">Mean</span></div>
+          <div class="tile"><span class="tile-value" data-stat="max"></span><span class="tile-label">Max</span></div>
+          <div class="tile"><span class="tile-value" data-stat="std"></span><span class="tile-label">Std dev</span></div>
+        </div>
+      </div>
+
+      <div class="analysis">
+        <div class="card brain-card">
+          <canvas class="brain" aria-label="Predicted cortical activity, four views"></canvas>
+          <div class="brain-labels"><span>Left · outer</span><span>Left · inner</span><span>Right · inner</span><span>Right · outer</span></div>
+          <div class="brain-legend">
+            <span><i class="swatch pos"></i>Higher than baseline</span>
+            <span><i class="swatch neg"></i>Lower than baseline</span>
+            <span class="muted">Grey: below the threshold</span>
+          </div>
+        </div>
+
+        <div class="card chart-card">
+          <h3>Overall activity <span class="muted">mean ± 1 SD across the cortex</span></h3>
+          <div class="chart-box"><canvas class="chart-overall"></canvas></div>
+        </div>
+
+        <div class="card chart-card">
+          <h3>Brain region activity</h3>
+          <div class="legend" role="group" aria-label="Toggle regions"></div>
+          <div class="chart-box tall"><canvas class="chart-groups"></canvas></div>
+        </div>
+
+        <div class="scrubber">
+          <button type="button" class="play" aria-label="Play">Play</button>
+          <input type="range" class="timeline" min="0" step="0.05" value="0" aria-label="Time">
+          <output class="time">0.0 s</output>
+        </div>
+
+        <details class="card report">
+          <summary>Plain-English report</summary>
+          <div class="report-body"></div>
+        </details>
+        <details class="card data">
+          <summary>Data table (per second)</summary>
+          <div class="table-body"></div>
+        </details>
+      </div>
+      <div class="tooltip" role="status" hidden></div>
+    </section>
+  </template>
+
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>

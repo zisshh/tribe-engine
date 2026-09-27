@@ -1,0 +1,33 @@
+[project]
+name = "tribe-engine"
+version = "0.1.0"
+description = "Predict brain response to reels with Meta TRIBE v2 (Modal) and explain it in plain English with a local LLM"
+authors = [
+    { name = "Thakur Divyansh", email = "126823294+zisshh@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.28.1",
+    "modal>=1.5.5",
+    "nilearn>=0.14.1",
+    "numpy>=2.5.3",
+    "pandas>=3.0.6",
+    "scipy>=1.18.1",
+]
+
+[project.scripts]
+tribe = "tribe_engine.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.12.17,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+    "pytest-cov>=7.1.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["atlas: uses the real Destrieux atlas (downloaded once by nilearn)"]
